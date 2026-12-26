@@ -1,0 +1,12 @@
+* text=auto
+
+# Files imported from Wine keep Unix line endings
+/symcrypt/inc/**     text eol=lf
+/symcrypt/lib/**     text eol=lf
+/symcrypt/scripts/** text eol=lf
+/symcrypt/make_symcrypt text eol=lf
+/symcrypt/Makefile.in   text eol=lf
+/src/bcrypt_main.c      text eol=lf
+/ncrypt/main.c          text eol=lf
+/ncrypt/ncrypt.spec     text eol=lf
+/ncrypt/Makefile.in     text eol=lf

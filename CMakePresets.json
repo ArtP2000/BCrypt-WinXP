@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "mingw-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "mingw-x86",
+      "displayName": "MinGW x86 (MINGW32_ROOT)",
+      "inherits": "mingw-base",
+      "environment": { "PATH": "$env{MINGW32_ROOT}/bin;$penv{PATH}" },
+      "cacheVariables": { "CMAKE_C_COMPILER": "$env{MINGW32_ROOT}/bin/gcc.exe" }
+    },
+    {
+      "name": "mingw-x64",
+      "displayName": "MinGW x64 (MINGW64_ROOT)",
+      "inherits": "mingw-base",
+      "environment": { "PATH": "$env{MINGW64_ROOT}/bin;$penv{PATH}" },
+      "cacheVariables": { "CMAKE_C_COMPILER": "$env{MINGW64_ROOT}/bin/gcc.exe" }
+    },
+    {
+      "name": "mingw-x86-debug",
+      "inherits": "mingw-x86",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "mingw-x64-debug",
+      "inherits": "mingw-x64",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "mingw-x86", "configurePreset": "mingw-x86" },
+    { "name": "mingw-x64", "configurePreset": "mingw-x64" },
+    { "name": "mingw-x86-debug", "configurePreset": "mingw-x86-debug" },
+    { "name": "mingw-x64-debug", "configurePreset": "mingw-x64-debug" }
+  ],
+  "testPresets": [
+    { "name": "mingw-x86", "configurePreset": "mingw-x86", "output": { "verbosity": "verbose" } },
+    { "name": "mingw-x64", "configurePreset": "mingw-x64", "output": { "verbosity": "verbose" } },
+    { "name": "mingw-x86-debug", "configurePreset": "mingw-x86-debug", "output": { "verbosity": "verbose" } },
+    { "name": "mingw-x64-debug", "configurePreset": "mingw-x64-debug", "output": { "verbosity": "verbose" } }
+  ]
+}

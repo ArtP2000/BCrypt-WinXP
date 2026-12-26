@@ -1,0 +1,7 @@
+# CMake build directories
+/out/
+/build/
+
+# Editors
+.vs/
+.vscode/
